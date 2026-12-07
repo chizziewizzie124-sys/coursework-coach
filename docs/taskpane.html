@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coursework Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="taskpane.css">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+<header class="strip">
+  <div class="brand">
+    <h1>Coursework Coach</h1>
+    <p id="live" class="live" aria-live="polite"><span class="dot"></span><span id="liveText">Connecting to Word…</span></p>
+  </div>
+  <button id="openSettings" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+  </button>
+</header>
+
+<section class="setup" aria-label="Assignment">
+  <label class="field">Unit
+    <select id="unit"></select>
+  </label>
+  <div class="row2">
+    <label class="field">Assignment
+      <select id="assignment"></select>
+    </label>
+    <label class="field">Deadline
+      <input id="due" type="date">
+    </label>
+  </div>
+  <div class="field">
+    <span id="targetLabel">Aiming for</span>
+    <div class="seg" role="radiogroup" aria-labelledby="targetLabel">
+      <button type="button" role="radio" data-g="P">Pass</button>
+      <button type="button" role="radio" data-g="M">Merit</button>
+      <button type="button" role="radio" data-g="D">Distinction</button>
+    </div>
+  </div>
+</section>
+
+<section id="external" class="external" hidden></section>
+
+<section id="board" class="board" aria-label="Criteria inspection board">
+  <div class="board-head">
+    <h2 id="estimate">Live estimate</h2>
+    <p id="readiness" class="readiness"></p>
+  </div>
+  <div class="gauge" aria-hidden="true"><span id="gaugeFill"></span></div>
+  <div id="grid" class="grid"></div>
+  <dl id="stats" class="stats"></dl>
+  <p class="legend"><span class="li"><span class="cell s-found" aria-hidden="true"></span>Evidence found</span> <span class="li"><span class="cell s-partial" aria-hidden="true"></span>Needs depth</span> <span class="li"><span class="cell s-missing" aria-hidden="true"></span>Not yet</span></p>
+</section>
+
+<section class="review">
+  <button id="reviewBtn" class="primary" type="button">Review with Claude</button>
+  <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
+  <p id="reviewMsg" class="msg" aria-live="polite"></p>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="criteria" aria-selected="true">Criteria</button>
+  <button role="tab" data-tab="checks">Checks <span id="nChecks" class="badge"></span></button>
+  <button role="tab" data-tab="tasks">Tasks <span id="nTasks" class="badge"></span></button>
+  <button role="tab" data-tab="brief">Brief</button>
+</nav>
+
+<main>
+  <section id="tab-criteria" class="panel" role="tabpanel"></section>
+  <section id="tab-checks" class="panel" role="tabpanel" hidden></section>
+  <section id="tab-tasks" class="panel" role="tabpanel" hidden></section>
+  <section id="tab-brief" class="panel" role="tabpanel" hidden>
+    <label class="field">Your college's assignment brief and marking grid
+      <textarea id="brief" rows="9" placeholder="Paste the brief from your assessor here, including the scenario, the tasks and any checklist of evidence. Claude checks your draft against it."></textarea>
+    </label>
+    <p class="hint">Saved on this computer for this unit and assignment. It's only sent to Claude when you run a review.</p>
+    <div id="briefInfo"></div>
+  </section>
+  <section id="tab-settings" class="panel" hidden>
+    <h2>Settings</h2>
+    <label class="field">Claude API key
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+    </label>
+    <p class="hint">Create a key at platform.claude.com (API keys), and set a monthly spend limit there. The key is stored only in Word's add-in storage on this computer. A review of a 3,000-word draft costs roughly 10–20p with Opus on Standard, more on Thorough, and about half that with Sonnet.</p>
+    <div class="row2">
+      <label class="field">Model
+        <select id="model"></select>
+      </label>
+      <label class="field">Depth
+        <select id="effort">
+          <option value="medium">Standard</option>
+          <option value="high">Thorough</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input id="auto" type="checkbox"> Review automatically when I pause for 2 minutes (at most every 10 minutes, so it can add up over a long session)</label>
+    <div class="row2 actions">
+      <button id="saveSettings" class="primary" type="button">Save</button>
+      <button id="closeSettings" class="ghost" type="button">Back</button>
+    </div>
+    <p id="settingsMsg" class="msg" aria-live="polite"></p>
+    <h3>Using AI fairly</h3>
+    <p class="hint">BTEC work must be your own. This panel gives feedback and never writes your answers. Check your college's AI policy, and acknowledge AI feedback if they ask you to.</p>
+    <h3>Where the criteria come from</h3>
+    <p class="hint">Pearson BTEC Level 3 National Diplomas in Engineering specification, Issue 10 (June 2026): unit criteria, assignment groupings and Pearson's "essential information for assessment decisions". The live checks are keyword estimates. Your assessor's judgement is what counts.</p>
+  </section>
+</main>
+<script src="taskpane.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coursework Coach for Word</title>
+<link rel="icon" href="assets/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131a,#e8ebf5);--muted:light-dark(#5a6072,#9aa1b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbec,#262e48);--cobalt:light-dark(#1240e0,#5b7cff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+header{background:#1240e0;color:#fff;padding:40px 24px}
+header div,main{max-width:720px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;line-height:1.1}
+header p{margin:0;color:#dfe6ff;max-width:56ch}
+main{padding:24px}
+h2{font-size:20px;margin:32px 0 8px}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;border-radius:6px;padding:10px 18px;margin:8px 0}
+ol{padding-left:22px}
+li{margin:6px 0}
+code{background:var(--zone);border-radius:4px;padding:1px 5px;font-size:.9em}
+.note{background:var(--zone);border-radius:8px;padding:12px 16px;color:var(--ink)}
+a{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Coursework Coach for Word</h1>
+  <p>A panel inside Word that checks your BTEC Level 3 Manufacturing Engineering assignment against Pearson's criteria while you write, gives Claude feedback on request, and keeps a task list up to your deadline.</p>
+</div></header>
+<main>
+  <a class="btn" href="manifest.xml" download>Download manifest.xml</a>
+  <p>The manifest tells Word where this add-in lives. Add it to Word once using one of the routes below.</p>
+
+  <h2>Word on the web (quickest)</h2>
+  <ol>
+    <li>Open a document at office.com.</li>
+    <li>Go to <strong>Home › Add-ins › More Settings</strong> (or <strong>Get Add-ins</strong>), then <strong>Upload My Add-in</strong>.</li>
+    <li>Choose <code>manifest.xml</code>. <strong>Coursework Coach</strong> appears on the Home tab.</li>
+  </ol>
+
+  <h2>Word for Mac</h2>
+  <ol>
+    <li>In Finder, press <strong>Cmd+Shift+G</strong> and go to <code>~/Library/Containers/com.microsoft.Word/Data/Documents/wef</code>. Create the <code>wef</code> folder if it isn't there.</li>
+    <li>Copy <code>manifest.xml</code> into it and restart Word.</li>
+    <li>Open <strong>Home › Add-ins</strong> and choose <strong>Coursework Coach</strong>.</li>
+  </ol>
+
+  <h2>Word for Windows</h2>
+  <ol>
+    <li>Make a folder, for example <code>C:\AddinCatalog</code>, put <code>manifest.xml</code> in it, then right-click it › <strong>Properties › Sharing › Share</strong> and copy the network path (like <code>\\YOUR-PC\AddinCatalog</code>).</li>
+    <li>In Word: <strong>File › Options › Trust Center › Trust Center Settings › Trusted Add-in Catalogs</strong>. Paste the path into <strong>Catalog Url</strong>, select <strong>Add catalog</strong>, tick <strong>Show in Menu</strong>, then OK and restart Word.</li>
+    <li>Open <strong>Home › Add-ins › Advanced › Shared Folder</strong> and add <strong>Coursework Coach</strong>.</li>
+  </ol>
+
+  <h2>Before you start</h2>
+  <div class="note">
+    <p>You need Microsoft 365 or Word 2021 or later (Windows or Mac), or Word on the web. The live checks work without a key. For Claude reviews, add a Claude API key in the panel's settings and set a spend limit in the Claude Console.</p>
+    <p>BTEC work must be your own. The panel gives feedback and never writes answers for you. Follow your college's AI policy.</p>
+  </div>
+</main>
+</body>
+</html>
